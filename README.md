@@ -5,7 +5,7 @@
 <h1 align="center">Quran Reader</h1>
 
 <p align="center">
-  <em>Application Android open source, légère et sans publicité pour lire le Saint Coran hors ligne avec une interface claire et épurée.</em>
+  <em>A free and open-source Quran reading project for Android and Web.</em>
 </p>
 
 <p align="center">
@@ -22,77 +22,79 @@
   </a>
 </p>
 
-> **Dernière version :** v1.1.5 — voir les [notes de version](https://github.com/zdig1/quranreader/releases/latest).
+> **Latest version:** v1.1.5 — see the [release notes](https://github.com/zdig1/quranreader/releases/latest).
 
 ---
 
-## Table des matières
+## Table of Contents
 
-- [Aperçu](#aperçu)
-- [Fonctionnalités](#fonctionnalités)
-- [Applications disponibles](#applications-disponibles)
-- [Plateformes](#plateformes)
+- [Overview](#overview)
+- [Features](#features)
+- [Available Applications](#available-applications)
+- [Platforms](#platforms)
 - [Installation](#installation)
-- [Développement](#développement)
-- [Captures d'écran](#captures-décran)
-- [Structure du dépôt](#structure-du-dépôt)
-- [Feuille de route](#feuille-de-route)
+- [Development](#development)
+- [Screenshots](#screenshots)
+- [Repository Structure](#repository-structure)
+- [Roadmap](#roadmap)
 - [Technologies](#technologies)
-- [Licence](#licence)
-- [Crédits](#crédits)
-- [Contribuer](#contribuer)
-- [Sécurité](#sécurité)
-- [Liens](#liens)
+- [License](#license)
+- [Credits](#credits)
+- [Contributing](#contributing)
+- [Security](#security)
+- [Links](#links)
 
 ---
 
-## Aperçu
+## Overview
 
-**Quran Reader** est une suite d'applications légères et open source conçues pour faciliter la lecture et l'étude du Saint Coran, avec le support de plusieurs récitations (Riwayat).
+**Quran Reader** is a lightweight application suite designed to make reading and studying the Holy Quran accessible, with support for multiple Quranic recitations (Riwayat).
 
-L'objectif est de fournir une expérience de lecture **claire, épurée, hors ligne, sans publicité et sans suivi** — pour une utilisation quotidienne sereine.
+The goal is to provide a **clear, uncluttered, offline, ad-free and tracking-free** reading experience — for serene daily use.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/zdig1/quranreader/main/media/Screenshot.webp" alt="Quran Reader — aperçu" width="600">
+  <img src="https://raw.githubusercontent.com/zdig1/quranreader/main/media/Screenshot.webp" alt="Quran Reader preview" width="600">
 </p>
 
 ---
 
-## Fonctionnalités
+## Features
 
-- **Plusieurs Riwayat** : Hafs, Warsh et Qalun.
-- **Mushaf haute résolution** : pages claires pour une lecture confortable.
-- **Lecture hors ligne** : accès aux pages du Coran sans connexion Internet.
-- **Recherche coranique** : recherche dans les versets et le texte.
-- **Tafsir** : interprétation Al-Muyassar intégrée.
-- **Signets** : sauvegarde de votre progression et de vos versets favoris.
-- **Statistiques de lecture** : suivi de votre activité.
-- **Mode nuit** : lecture confortable en faible luminosité.
-- **Récitation audio** : écoute en ligne + **téléchargement hors ligne** des sourates.
-- **Minuterie de sommeil** : arrêt automatique de la lecture.
-- **Mémorisation (تكرار وحفظ)** : répétition structurée par verset et par passage.
-- **Réglages fins** : taille du texte, type de police, thème (clair / sépia / nuit).
-- **Export / Import** : sauvegarde JSON de vos données utilisateur.
+- **Multiple Riwayat:** Hafs, Warsh and Qalun.
+- **High-resolution Mushaf:** Clear Quran pages for comfortable reading.
+- **Offline reading:** Access Quran pages without an internet connection.
+- **Quran search:** Search for verses and Quranic text.
+- **Tafsir:** Integrated Al-Muyassar interpretation.
+- **Bookmarks:** Save your reading progress and favorite verses.
+- **Reading statistics:** Track your reading activity.
+- **Night mode:** Comfortable reading in low-light environments.
+- **Audio recitation:** Listen to Quran recitations online + **offline download** of surahs.
+- **Sleep timer:** Automatically stop playback after a delay.
+- **Memorization (تكرار وحفظ):** Structured repetition per verse and per passage.
+- **Fine settings:** Text size, font type, theme (light / sepia / night).
+- **Export / Import:** JSON backup of your user data.
 
 ---
 
-## Applications disponibles
+## Available Applications
 
-Le projet fournit plusieurs versions pour la lecture du Coran :
+The project provides different versions for reading the Quran:
+## Available Applications
 
-| Application | Riwaya | Source du Mushaf |
+Quran Reader is available in three riwayat. **This repository hosts the Hafs version.**
+
+| Application | Riwaya | Where to get it |
 |---|---|---|
-| **Hafs** | حفص عن عاصم | Dar Al-Maarifa (Syrie) |
-| **Warsh** | ورش عن نافع | Dar Al-Maarifa (Syrie) |
-| **Qalun** | قالون عن نافع | Noumam Edition (Tunisie) |
-
+| **Hafs** | حفص عن عاصم | **[This repository](https://github.com/zdig1/quranreader)** — [Releases](https://github.com/zdig1/quranreader/releases) |
+| **Warsh** | ورش عن نافع | [Project website](https://quran-58c7cd.gitlab.io/) |
+| **Qalun** | قالون عن نافع | [Project website](https://quran-58c7cd.gitlab.io/) |
 ---
 
-## Plateformes
+## Platforms
 
-- **Android (APK)** — via les [Releases](https://github.com/zdig1/quranreader/releases)
-- **Application Web** — sur [GitHub Pages](https://zdig1.github.io/quranreader/)
-- **iOS** — voir le guide d'installation [PWA](https://quran-58c7cd.gitlab.io/webapp.html)
+- **Android (APK)** — via [Releases](https://github.com/zdig1/quranreader/releases)
+- **Web application** — on [GitHub Pages](https://zdig1.github.io/quranreader/)
+- **iOS** — see the [PWA installation guide](https://quran-58c7cd.gitlab.io/webapp.html)
 
 ---
 
@@ -100,28 +102,31 @@ Le projet fournit plusieurs versions pour la lecture du Coran :
 
 ### Android (APK)
 
-1. Téléchargez le dernier APK depuis [Releases](https://github.com/zdig1/quranreader/releases/latest).
-2. Autorisez l'installation depuis des sources inconnues (Paramètres → Sécurité).
-3. Installez et ouvrez l'application.
+1. Download the latest APK from [Releases](https://github.com/zdig1/quranreader/releases/latest).
+2. Allow installation from unknown sources (Settings → Security).
+3. Install and open the application.
+
+> For **Warsh** and **Qalun** APKs, see the [project website](https://quran-58c7cd.gitlab.io/).
+
 
 ### Web
 
-Ouvrez directement : **https://zdig1.github.io/quranreader/**
+Open directly: **https://zdig1.github.io/quranreader/**
 
 ### iOS
 
-Consultez le guide dédié : **https://quran-58c7cd.gitlab.io/webapp.html**
+See the dedicated guide: **https://quran-58c7cd.gitlab.io/webapp.html**
 
 ---
 
-## Développement
+## Development
 
-### Prérequis
+### Requirements
 
-- [Node.js](https://nodejs.org/) (pour le serveur local)
-- [Apache Cordova](https://cordova.apache.org/) (pour le build Android)
+- [Node.js](https://nodejs.org/) (for the local server)
+- [Apache Cordova](https://cordova.apache.org/) (for Android builds)
 
-### Tester localement (Web)
+### Run Locally (Web)
 
 ```bash
 git clone https://github.com/zdig1/quranreader.git
@@ -134,9 +139,9 @@ npx serve .
 python3 -m http.server 8080
 ```
 
-Puis ouvrez `http://localhost:8080` dans votre navigateur.
+Then open `http://localhost:8080` in your browser.
 
-### Build Android (Cordova)
+### Build for Android (Cordova)
 
 ```bash
 npm install -g cordova
@@ -144,62 +149,62 @@ cordova platform add android
 cordova build android
 ```
 
-### Modules principaux
+### Main Modules
 
-| Fichier | Rôle |
+| File | Role |
 |---|---|
-| `bootstrap.js` | Chargement ordonné des modules |
-| `main.js` | Point d'entrée, initialisation de l'app |
-| `reader.js` | Rendu des pages du Mushaf |
-| `overlays.js` | Gestion des overlays (sourates, juz, signets, tafsir, etc.) |
-| `settings.js` | Écran de paramètres |
-| `audio.js` | Lecteur audio |
-| `audio-offline.js` | Gestion des téléchargements hors ligne |
-| `calculator.js` | Calculs (juz, hizb, sajda, pages) |
-| `context-menu.js` | Menu contextuel par verset |
-| `stats.js` | Statistiques de lecture |
-| `tafsir-search.js` | Recherche et tafsir |
-| `ui-kit.js` | Helpers UI partagés |
-| `version.js` | Version de l'app |
+| `bootstrap.js` | Ordered module loading |
+| `main.js` | Entry point, app initialization |
+| `reader.js` | Mushaf page rendering |
+| `overlays.js` | Overlays (surahs, juz, bookmarks, tafsir, etc.) |
+| `settings.js` | Settings screen |
+| `audio.js` | Audio player |
+| `audio-offline.js` | Offline download management |
+| `calculator.js` | Calculations (juz, hizb, sajda, pages) |
+| `context-menu.js` | Per-verse context menu |
+| `stats.js` | Reading statistics |
+| `tafsir-search.js` | Search and tafsir |
+| `ui-kit.js` | Shared UI helpers |
+| `version.js` | App version |
 
 ---
 
-## Captures d'écran
+## Screenshots
 
-| Lecture | Mode nuit | Audio |
+| Reading | Night mode | Audio |
 |---|---|---|
 | ![Reading](https://quran-58c7cd.gitlab.io/images/0.webp) | ![Night](https://quran-58c7cd.gitlab.io/images/2.webp) | ![Audio](https://quran-58c7cd.gitlab.io/images/m6.webp) |
 
-| Recherche | Tafsir | Statistiques |
+| Search | Tafsir | Statistics |
 |---|---|---|
 | ![Search](https://quran-58c7cd.gitlab.io/images/m8.webp) | ![Tafsir](https://quran-58c7cd.gitlab.io/images/m9.webp) | ![Stats](https://quran-58c7cd.gitlab.io/images/m5.webp) |
 
 ---
 
-## Structure du dépôt
+## Repository Structure
 
 ```
 quranreader/
-├── data/                 # Données JSON (versets, tafsir, index, etc.)
-├── media/                # Images, icônes, polices
-├── quran_pages/          # Pages du Mushaf (images)
-├── audio.js              # Lecteur audio
-├── audio-offline.js      # Téléchargements audio hors ligne
-├── bootstrap.js          # Chargement des modules
-├── calculator.js         # Calculs (juz, hizb, sajda, pages)
-├── context-menu.js       # Menu contextuel par verset
-├── index.html            # Entrée de l'application
-├── main.js               # Initialisation
-├── manifest.webmanifest  # Manifeste PWA
-├── overlays.js           # Overlays (sourates, juz, signets, tafsir…)
-├── reader.js             # Rendu du Mushaf
-├── settings.js           # Paramètres
-├── stats.js              # Statistiques
-├── style.css             # Feuilles de style
-├── sw.js                 # Service Worker (cache hors ligne)
-├── tafsir-search.js      # Recherche & tafsir
-├── ui-kit.js             # Helpers UI
-├── version.js            # Version de l'app
+├── data/                 # JSON data (verses, tafsir, index, etc.)
+├── media/                # Images, icons, fonts
+├── quran_pages/          # Mushaf page images
+├── audio.js              # Audio player
+├── audio-offline.js      # Offline audio downloads
+├── bootstrap.js          # Module loader
+├── calculator.js         # Juz, hizb, sajda, page calculations
+├── context-menu.js       # Per-verse context menu
+├── index.html            # Application entry point
+├── main.js               # App initialization
+├── manifest.webmanifest  # PWA manifest
+├── overlays.js           # Overlays (surahs, juz, bookmarks, tafsir…)
+├── reader.js             # Mushaf rendering
+├── settings.js           # Settings screen
+├── stats.js              # Reading statistics
+├── style.css             # Stylesheet
+├── sw.js                 # Service Worker (offline cache)
+├── tafsir-search.js      # Search & tafsir
+├── ui-kit.js             # Shared UI helpers
+├── version.js            # App version
 ├── CONTRIBUTING.md
 ├── LICENSE
 ├── SECURITY.md
@@ -208,83 +213,83 @@ quranreader/
 
 ---
 
-## Feuille de route
+## Roadmap
 
 - [x] Hafs, Warsh, Qalun
-- [x] Lecture hors ligne
-- [x] Recherche coranique
+- [x] Offline reading
+- [x] Quran search
 - [x] Tafsir Al-Muyassar
-- [x] Audio (en ligne)
-- [x] Audio hors ligne (téléchargement des sourates)
-- [x] Mémorisation structurée (répétition par verset / passage)
-- [x] Minuterie de sommeil
-- [x] Mode nuit / sépia
-- [x] Export / Import des données utilisateur
-- [ ] Amélioration continue de l'accessibilité
+- [x] Audio (online)
+- [x] Offline audio (surah download)
+- [x] Structured memorization (verse / passage repetition)
+- [x] Sleep timer
+- [x] Night / sepia mode
+- [x] Export / Import of user data
+- [ ] Continuous accessibility improvements
 
 ---
 
 ## Technologies
 
-- **Apache Cordova** — packaging Android
-- **HTML5 / CSS3 / JavaScript (vanilla)**
-- **IndexedDB** — stockage hors ligne (audio téléchargé)
-- **Service Worker** — cache PWA
-- **PWA** — installable sur iOS / Android / Desktop
+- **Apache Cordova** — Android packaging
+- **HTML5 / CSS3 / vanilla JavaScript**
+- **IndexedDB** — offline storage (downloaded audio)
+- **Service Worker** — PWA cache
+- **PWA** — installable on iOS / Android / Desktop
 
 ---
 
-## Licence
+## License
 
-Le code source est distribué sous **GNU General Public License v3.0 (GPL-3.0)**.
+The source code is distributed under the **GNU General Public License v3.0 (GPL-3.0)**.
 
-Voir le fichier [LICENSE](LICENSE) pour les détails.
+See the [LICENSE](LICENSE) file for details.
 
-> Les ressources coraniques tierces, les images du Mushaf, les traductions et les enregistrements audio peuvent être soumises à des licences et conditions de distribution distinctes.
-
----
-
-## Crédits
-
-- **Texte coranique** : [Quran.ksu.edu.sa](https://quran.ksu.edu.sa/) — King Saud University
-- **Mushaf Hafs & Warsh** : [Dar Al-Maarifa](https://easyquran.com/)
-- **Mushaf Qalun** : [Noumam Edition](https://www.noumam.tn/)
-- **Tafsir** : Al-Muyassar
-- **Récitations audio** : [EveryAyah.com](https://everyayah.com/)
-- **Polices** : UthmanicHafs, NotoKufiArabic
-
-Veuillez vous référer aux fournisseurs d'origine pour leurs conditions d'utilisation respectives.
+> Third-party Quranic resources, Mushaf images, translations and audio recordings may be subject to separate licenses and distribution conditions.
 
 ---
 
-## Contribuer
+## Credits
 
-Les contributions, rapports de bugs et suggestions sont les bienvenus.
+- **Quranic text:** [Quran.ksu.edu.sa](https://quran.ksu.edu.sa/) — King Saud University
+- **Mushaf Hafs & Warsh:** [Dar Al-Maarifa](https://easyquran.com/)
+- **Mushaf Qalun:** [Noumam Edition](https://www.noumam.tn/)
+- **Tafsir:** Al-Muyassar
+- **Audio recitations:** [EveryAyah.com](https://everyayah.com/)
+- **Fonts:** UthmanicHafs, NotoKufiArabic
 
-1. **Forkez** le projet
-2. **Créez une branche** (`git checkout -b feature/ma-fonctionnalite`)
-3. **Commitez** vos changements (`git commit -m 'Ajouter une fonctionnalité'`)
-4. **Pushez** (`git push origin feature/ma-fonctionnalite`)
-5. **Ouvrez une Pull Request**
-
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour plus de détails.
-
-> Si vous trouvez un bug ou avez une idée d'amélioration, ouvrez une [issue](https://github.com/zdig1/quranreader/issues) ou soumettez une Pull Request.
+Please refer to the original providers for their respective terms of use.
 
 ---
 
-## Sécurité
+## Contributing
 
-Pour signaler une vulnérabilité, veuillez consulter [SECURITY.md](SECURITY.md).
+Contributions, bug reports and suggestions are welcome.
+
+1. **Fork** the project
+2. **Create a branch** (`git checkout -b feature/my-feature`)
+3. **Commit** your changes (`git commit -m 'Add some feature'`)
+4. **Push** (`git push origin feature/my-feature`)
+5. **Open a Pull Request**
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
+
+> If you find a bug or have an idea for improvement, open an [issue](https://github.com/zdig1/quranreader/issues) or submit a Pull Request.
 
 ---
 
-## Liens
+## Security
 
-- **Site web (vitrine)** : https://quran-58c7cd.gitlab.io/
-- **Dépôt GitHub** : https://github.com/zdig1/quranreader
-- **Releases** : https://github.com/zdig1/quranreader/releases
-- **Application Web** : https://zdig1.github.io/quranreader/
+To report a vulnerability, please follow [SECURITY.md](SECURITY.md).
+
+---
+
+## Links
+
+- **Website:** https://quran-58c7cd.gitlab.io/
+- **GitHub:** https://github.com/zdig1/quranreader
+- **Releases:** https://github.com/zdig1/quranreader/releases
+- **Web application:** https://zdig1.github.io/quranreader/
 
 ---
 
