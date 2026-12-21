@@ -16,7 +16,7 @@ const CORE_ASSETS = [
   // Scripts
   './version.js',
   './ui-kit.js',
-  './main.js',
+  './core.js',
   './calculator.js',
   './context-menu.js',
   './reader.js',
@@ -25,7 +25,7 @@ const CORE_ASSETS = [
   './audio-offline.js',
   './audio.js',
   './stats.js',
-  './bootstrap.js',
+  './loader.js',
   './settings.js',
   // Données
   "./data/quran.json",

@@ -17,7 +17,7 @@
     const MODULES = [
         './version.js',
         './ui-kit.js',
-        './main.js',
+        './core.js',
         './calculator.js',
         './context-menu.js',
         './reader.js',
