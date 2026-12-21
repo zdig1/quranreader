@@ -1237,7 +1237,8 @@ class OverlayManager {
 
   prepareTajweedContent() {
     const overlay = this.overlays.tajweed;
-    if (overlay?.content) overlay.content.innerHTML = `<div class="tajweed-text">
+    if (overlay?.content) overlay.content.innerHTML = `
+    <div class="tajweed-text">
       <div class="tajweed-image">
         <img src="./media/000.webp" alt="قواعد التجويد الملونة" loading="lazy">
       </div>
@@ -1258,6 +1259,14 @@ class OverlayManager {
       </ul>
       <p><span class="tj-gray tj-bold tj-title">رابعاً - اللون الرمادي:</span></p>
       <p>لما يُكتب ولا يُلفظ من الحروف، كحالة اللام الشمسية لتمييزها عن اللام القمرية، وألف التفريق، والمرسوم خلاف اللفظ، وهمزة الوصل داخل الكلمة، وكرسي الألف المحذوفة (الخنجرية)، والإدغام المتجانس، والإدغام المتقارب، وكذلك النون والتنوين الخاضعتان لحكم الإقلاب (بمساعدة اللون الأخضر لحرف الميم الصغيرة الموجودة فوق حرف النون أو في مكان التنوين)، وكذلك النون والتنوين الخاضعتان لحكم الإدغام بغُنّة (بمساعدة اللون الأخضر للحرف المدغم فيه ـ لأنّ الغنّة عليه).</p>
+      <br>
+      <div class="tajweed-image">
+        <img src="./media/611.webp" alt="قواعد التجويد الملونة" loading="lazy">
+        <img src="./media/612.webp" alt="قواعد التجويد الملونة" loading="lazy">
+        <img src="./media/613.webp" alt="قواعد التجويد الملونة" loading="lazy">
+        <img src="./media/614.webp" alt="قواعد التجويد الملونة" loading="lazy">
+        <img src="./media/615.webp" alt="قواعد التجويد الملونة" loading="lazy">
+     </div>
     </div>`;
   }
 
