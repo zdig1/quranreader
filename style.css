@@ -4068,6 +4068,10 @@
       padding-inline: max(12px, calc((100% - 720px) / 2));
     }
 
+    .overlay-content.fullscreen .overlay-body.khatm-content {
+      padding-inline: 0;
+    }
+
     .surah-search {
       padding-inline: max(var(--space-lg), calc((100% - 720px) / 2));
     }
