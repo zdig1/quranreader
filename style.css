@@ -2521,6 +2521,51 @@
     min-width: 0;
   }
 
+  .offline-job-main,
+  .offline-reciter-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .offline-job-main {
+    width: 100%;
+  }
+
+  .offline-job-name {
+    min-width: 0;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .offline-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .offline-line.sub {
+    min-height: 1.4rem;
+  }
+
+  .offline-row-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .offline-icon-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
   .offline-job.is-paused .offline-bar span {
     background: var(--text-lighter);
   }
