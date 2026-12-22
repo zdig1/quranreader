@@ -2463,6 +2463,48 @@
     }
   }
 
+  .dl-progress {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dl-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--text-light);
+  }
+
+  .dl-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: var(--border-radius-pill);
+    overflow: hidden;
+  }
+
+  .dl-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--primary);
+    transition: width 0.2s ease;
+  }
+
+  .dl-spinner {
+    display: none;
+    align-self: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: var(--border-radius-pill);
+    animation: spin 1s linear infinite;
+  }
+
   .offline-wrap {
     display: flex;
     flex-direction: column;
@@ -2566,7 +2608,15 @@
     cursor: pointer;
   }
 
-  .offline-job.is-paused .offline-bar span {
+  .offline-job>.offline-line {
+    width: 100%;
+  }
+
+  .offline-job.is-paused .dl-spinner {
+    display: none;
+  }
+
+  .offline-job.is-paused .dl-bar span {
     background: var(--text-lighter);
   }
 

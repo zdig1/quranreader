@@ -604,11 +604,13 @@
           row.querySelector(".offline-resume")?.style.setProperty("visibility", "hidden");
           row.classList.add("is-running");
           const count = row.querySelector(".offline-count");
-          if (count && job.mode !== MODE_AUTO) count.innerHTML = frac(job.done, job.total); // auto : la progression concerne une fenêtre, pas la sourate
+          if (count && job.mode !== MODE_AUTO) count.innerHTML = frac(job.done, job.total);
           const fill = row.querySelector(".offline-bar.mini span");
           if (fill && job.mode !== MODE_AUTO) fill.style.width = `${job.total ? Math.round((job.done / job.total) * 100) : 0}%`;
         }
-      } const paused = job ? null : this._pausedState();
+      }
+
+      const paused = job ? null : this._pausedState();
       el.classList.toggle("is-paused", !!paused);
       if (!job && !paused) {
         el.hidden = true;
@@ -617,42 +619,40 @@
       }
       el.hidden = false;
 
-      // La carte n'est reconstruite que si l'état change. Recréer le bouton à chaque verset
-      // fait perdre les appuis : il faut alors toucher deux fois.
       const state = job ? "running" : "paused";
+      const cur = job || paused;
+
+      // La carte n'est reconstruite que si l'état change (sinon les appuis se perdent)
       if (el.dataset.state !== state) {
         el.dataset.state = state;
         el.innerHTML = `
-    <div class="offline-job-main">
       <div class="offline-line">
         <span class="offline-job-name"></span>
-        ${state === "running"
-            ? '<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="تعليق">⏸️</button>'
-            : '<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="استئناف">⬇️</button>'}
-      </div>
-      <div class="offline-line sub">
         <span class="offline-tag"></span>
-        <span class="offline-row-meta"></span>
-      </div>
-    </div>
-    <div class="offline-bar"><span></span></div>`;
+      </div>`;
+        this._jobBlock = AppUtils.progressBlock();
+        this._jobBlock.action.innerHTML = state === "running"
+          ? '<button type="button" class="offline-icon-btn" id="offlineCancel" aria-label="تعليق">⏸️</button>'
+          : '<button type="button" class="offline-icon-btn" id="offlineResume" data-act="download" aria-label="استئناف">⬇️</button>';
+        el.append(this._jobBlock.root);
         el.querySelector("#offlineCancel")?.addEventListener("click", () => this.store.cancel());
       }
-      const cur = job || paused;
+
       const isAuto = job?.mode === MODE_AUTO;
-      const name = cur.surah ? window.quranCalculator?.getSurah?.(cur.surah)?.name || `سورة ${cur.surah}` : "التحميلات";
+      const pct = cur.total ? (cur.done / cur.total) * 100 : 0;
       const bytes = cur.surah ? this.store.surahBytes(cur.rec, cur.surah) : 0;
-      el.querySelector(".offline-job-name").textContent = `${job ? "⏳" : "⏸"} ${name}`;
       const tag = el.querySelector(".offline-tag");
+      el.querySelector(".offline-job-name").textContent = cur.surah
+        ? `${cur.surah}. ${window.quranCalculator?.getSurah?.(cur.surah)?.name || `سورة ${cur.surah}`}`
+        : "التحميلات";
       tag.textContent = isAuto ? "تلقائي" : "يدوي";
       tag.classList.toggle("auto", isAuto);
-      el.querySelector(".offline-row-meta").innerHTML = `${frac(cur.done, cur.total)} • ${rtl(AppUtils.formatBytes(bytes))}`;
       if (!job) {
         const resume = el.querySelector("#offlineResume");
         resume.dataset.rec = paused.rec;
         resume.dataset.surah = paused.surah;
       }
-      el.querySelector(".offline-bar span").style.width = `${cur.total ? Math.round((cur.done / cur.total) * 100) : 0}%`;
+      this._jobBlock.update(pct, `\u2066${cur.done} / ${cur.total}\u2069 • ${AppUtils.formatBytes(bytes)}`);
     }
 
     toastResult(res, { busy = false } = {}) {

@@ -1417,7 +1417,7 @@ class QuranAudioPlayer {
     if (!st || st.have === 0) label.textContent = "⬇️ تحميل السورة";
     else if (st.have < st.total)
       label.textContent = `⬇️ تكملة (${st.have} / ${st.total})`;
-    else if (st.manual < st.total) label.textContent = "📌 تثبيت السورة";
+    else if (st.manual < st.total) label.textContent = "💾 إبقاء التحميل";
     else label.textContent = "✅ محفوظة — حذف";
   }
 

@@ -202,6 +202,24 @@ const AppUtils = {
     }, duration);
   },
 
+  progressBlock() {
+    const root = document.createElement("div");
+    root.className = "dl-progress is-waiting";
+    root.innerHTML = '<div class="dl-spinner"></div><div class="dl-line"><span class="dl-info"></span><span class="dl-action"></span></div><div class="dl-bar"><span></span></div>';
+    const fill = root.querySelector(".dl-bar span");
+    const info = root.querySelector(".dl-info");
+    return {
+      root,
+      action: root.querySelector(".dl-action"),
+      update(pct, text) {
+        const v = Math.max(0, Math.min(100, Math.round(pct)));
+        fill.style.width = `${v}%`;
+        info.textContent = text;
+        root.classList.toggle("is-waiting", v === 0);
+      },
+    };
+  },
+
   formatBytes(bytes) {
     const n = Number(bytes);
     if (!Number.isFinite(n) || n <= 0) return "0 ك.ب";
