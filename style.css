@@ -2859,6 +2859,15 @@
     margin-left: 6px;
   }
 
+  .offline-del-word {
+    color: #c62828;
+    font-weight: 700;
+  }
+
+  .night-mode .offline-del-word {
+    color: #ff8a80;
+  }
+
   /* ---------- Bouton générique Audio ---------- */
   .audio-btn {
     font-size: var(--text-xl);

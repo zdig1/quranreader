@@ -1417,8 +1417,13 @@ class QuranAudioPlayer {
     else if (st.have < st.total)
       label.textContent = `⬇️ تكملة (${st.have} / ${st.total})`;
     else if (st.manual < st.total) label.textContent = "💾 إبقاء التحميل";
-    else label.textContent = "✅ محفوظة — حذف";
-  }
+else {
+  label.textContent = "محفوظة / ";
+  const del = document.createElement("span");
+  del.className = "offline-del-word";
+  del.textContent = "حذف";
+  label.append(del);
+}  }
 
   _buildAyahUrl(surah, ayah) {
     if (!this.currentReciter) return null;
