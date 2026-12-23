@@ -1004,7 +1004,6 @@ class QuranAudioPlayer {
         </div>
 
         <div class="audio-controls">
-          <button class="btn audio-btn speed-btn" id="overlaySpeedBtn" title="السرعة">1.0×</button>
           <button class="btn audio-btn" id="repeatBtn" title="تكرار">${SVG.repeat}</button>
           <button class="btn audio-btn" id="nextSurahBtn" title="السورة التالية">
             <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><polygon points="12 6 20 12 12 18"/><line x1="21" y1="6" x2="21" y2="18" stroke="currentColor" stroke-width="2"/></svg>

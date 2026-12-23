@@ -652,7 +652,7 @@
         resume.dataset.rec = paused.rec;
         resume.dataset.surah = paused.surah;
       }
-      this._jobBlock.update(pct, `\u2066${cur.done} / ${cur.total}\u2069 • ${AppUtils.formatBytes(bytes)}`);
+      this._jobBlock.update(pct, `${cur.done} / ${cur.total} • ${AppUtils.formatBytes(bytes)}`);
     }
 
     toastResult(res, { busy = false } = {}) {
