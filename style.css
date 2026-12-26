@@ -2321,6 +2321,19 @@
     overflow: hidden;
   }
 
+  /* ---------- Textes cliquables (mémorisation, statistiques) ---------- */
+  :where(.audio-sleep-pill, .mem-settings-btn, .stats-undo-btn, .stats-reset-btn) {
+    padding: 6px 14px;
+    font: inherit;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-pill);
+    cursor: pointer;
+  }
+
   /* ==================== MODULE AUDIO ==================== */
 
   /* --- Audio --- */
@@ -2515,14 +2528,6 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 6px 14px;
-    font: inherit;
-    font-size: var(--text-sm);
-    color: var(--text);
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius-pill);
-    cursor: pointer;
     transition:
       background var(--t-fast) ease,
       color var(--t-fast) ease,
@@ -3190,13 +3195,7 @@
     display: block;
     width: fit-content;
     margin: 0 auto;
-    padding: 0.35rem 0.9rem;
     text-align: center;
-    cursor: pointer;
-    color: var(--primary);
-    font-size: var(--text-sm);
-    background: var(--primary-light);
-    border-radius: var(--border-radius-pill);
   }
 
   .mem-opts-row .mem-settings-btn {
@@ -3899,23 +3898,23 @@
     gap: var(--space-xs);
   }
 
-  .stats-reset-btn,
-  .stats-undo-btn {
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    cursor: pointer;
-    padding: 6px;
-  }
-
   .stats-reset-btn {
     color: var(--color-red);
   }
 
   .stats-undo-btn {
     color: var(--primary);
+  }
+
+  .stats-undo-btn {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-pill);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    cursor: pointer;
+    padding: 6px 14px;
   }
 
   .stats-dlg-head {
