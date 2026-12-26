@@ -1240,7 +1240,7 @@ class OverlayManager {
     if (overlay?.content) overlay.content.innerHTML = `
     <div class="tajweed-text">
       <div class="tajweed-image">
-        <img src="./media/000.webp" alt="قواعد التجويد الملونة" loading="lazy">
+        <img src="./media/610.webp" alt="قواعد التجويد الملونة" loading="lazy">
       </div>
       <p><span class="tj-red tj-bold tj-title">أولاً – اللون الأحمر (بتدرّجاته):</span></p>
       <p>يرمز للمدود بأزمنتها المختلفة حسب تدرّج اللون.</p>

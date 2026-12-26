@@ -730,21 +730,15 @@ class QuranAudioPlayer {
         ${window.AyaPicker.pairHtml("memFrom", from)}
         <div class="mem-label">تحديد النهاية</div>
         ${window.AyaPicker.pairHtml("memTo", to)}
-        <div class="mem-summary" id="memSummary"></div>
-        
-           <!-- Bouton propre avec la classe CSS -->
-        <div role="button" tabindex="0" class="mem-settings-btn" id="memEditBtn">
-          ⚙ إعدادات التكرار
+        <div class="mem-opts-row">
+          <div role="button" tabindex="0" class="mem-settings-btn" id="memEditBtn">⚙ إعدادات التكرار</div>
+          <div class="mem-summary" id="memSummary"></div>
         </div>
 
-        <button type="button" class="confirm-btn ok" id="memGo">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <polygon points="8 6 18 12 8 18"/>
-          </svg> بدء التلاوة
-        </button>
+        <button type="button" class="mem-go" id="memGo">بدء التلاوة</button>
 
-                     <div role="button" tabindex="0" class="mem-settings-btn" id="memOfflineBtn">
-          📥 التحميلات (تلقائي، حذف بعد 15 يومًا)
+        <div role="button" tabindex="0" class="mem-settings-btn" id="memOfflineBtn">
+          📥 التحميل تلقائي (حذف بعد 15 يومًا)
         </div>
 
         
@@ -1417,13 +1411,14 @@ class QuranAudioPlayer {
     else if (st.have < st.total)
       label.textContent = `⬇️ تكملة (${st.have} / ${st.total})`;
     else if (st.manual < st.total) label.textContent = "💾 إبقاء التحميل";
-else {
-  label.textContent = "محفوظة / ";
-  const del = document.createElement("span");
-  del.className = "offline-del-word";
-  del.textContent = "حذف";
-  label.append(del);
-}  }
+    else {
+      label.textContent = "محفوظة / ";
+      const del = document.createElement("span");
+      del.className = "offline-del-word";
+      del.textContent = "حذف";
+      label.append(del);
+    }
+  }
 
   _buildAyahUrl(surah, ayah) {
     if (!this.currentReciter) return null;

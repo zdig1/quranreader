@@ -2270,7 +2270,61 @@
    ============================================================ */
 @layer app {
 
+  /* ==================== FEUILLES ET RÈGLES COMMUNES ==================== */
+
+  .audio-mem-display .mem-summary-line {
+    font-weight: bold;
+    color: var(--primary);
+    font-size: var(--text-sm);
+  }
+
+  .audio-mem-display .mem-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    color: var(--text-light);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    list-style: none !important;
+  }
+
+  .audio-mem-display .mem-sep {
+    width: 1px;
+    height: 12px;
+    background-color: var(--border-dark);
+    display: inline-block;
+  }
+
+  .offline-reciter-head::-webkit-details-marker {
+    display: none;
+  }
+
+  .offline-reciter-head::before {
+    content: "▾";
+    color: var(--text-lighter);
+  }
+
+  .offline-reciter-block:not([open]) .offline-reciter-head::before {
+    content: "◂";
+  }
+
+  :is(#audioOverlay, #memorizeOverlay) :is(.audio-body, .mem-overlay-body, .audio-offline-row, #memOfflineBtn) {
+    margin-bottom: 0;
+  }
+
+  #audioOverlay,
+  #memorizeOverlay {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* ==================== MODULE AUDIO ==================== */
+
   /* --- Audio --- */
+
   .audio-body {
     padding: var(--space-xs);
     display: flex;
@@ -2320,6 +2374,7 @@
   }
 
   /* Mémorisation (progression) */
+
   .audio-mem-display {
     display: flex;
     flex-direction: column;
@@ -2328,30 +2383,6 @@
     width: 100%;
     direction: rtl;
     gap: var(--space-xs);
-  }
-
-  .audio-mem-display .mem-summary-line {
-    font-weight: bold;
-    color: var(--primary);
-    font-size: var(--text-sm);
-  }
-
-  .audio-mem-display .mem-progress {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-sm);
-    color: var(--text-light);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    list-style: none !important;
-  }
-
-  .audio-mem-display .mem-sep {
-    width: 1px;
-    height: 12px;
-    background-color: var(--border-dark);
-    display: inline-block;
   }
 
   .audio-select-grid {
@@ -2374,15 +2405,6 @@
     min-width: 0;
   }
 
-  #reciterSelect {
-    text-align: right;
-    text-align-last: right;
-  }
-
-  #reciterSelectWrap {
-    width: 100%;
-  }
-
   #audioOverlay .overlay-content,
   #audioOverlay .overlay-body,
   #audioOverlay .audio-body,
@@ -2395,6 +2417,27 @@
   #audioOverlay .overlay-body {
     max-height: none;
     overflow-y: visible;
+  }
+
+  #audioOverlay .overlay-content,
+  #memorizeOverlay .overlay-content {
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    max-height: 88dvh;
+    height: auto;
+    flex: 0 0 auto;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    overflow: hidden;
+    animation: sheet-up 0.25s ease-out;
+    position: relative;
+  }
+
+  #audioOverlay .overlay-body,
+  #memorizeOverlay .overlay-body {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
   }
 
   .audio-progress-wrap {
@@ -2462,6 +2505,278 @@
       font-size: 0.8rem;
     }
   }
+
+  .audio-sleep-pill.is-progress {
+    background: linear-gradient(to left, var(--primary-light) var(--p, 0%), var(--surface-alt) var(--p, 0%));
+    border-color: var(--primary);
+  }
+
+  .audio-sleep-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    font: inherit;
+    font-size: var(--text-sm);
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-pill);
+    cursor: pointer;
+    transition:
+      background var(--t-fast) ease,
+      color var(--t-fast) ease,
+      border-color var(--t-fast) ease;
+  }
+
+  .audio-sleep-pill:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+  }
+
+  .audio-sleep-pill.active {
+    color: var(--white);
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .audio-sleep-pill svg {
+    flex-shrink: 0;
+    margin-left: 6px;
+  }
+
+  /* ---------- Bouton générique Audio ---------- */
+
+  .audio-btn {
+    font-size: var(--text-xl);
+    width: var(--btn-sm);
+    height: var(--btn-sm);
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    line-height: 1;
+    transition:
+      var(--transition-default),
+      transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .audio-btn:active {
+    transform: scale(0.92);
+    background: var(--primary-light);
+  }
+
+  .audio-btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  /* ---------- Bouton de vitesse ---------- */
+
+  .audio-btn.speed-btn {
+    font-family: monospace;
+    font-size: var(--text-sm);
+    background: var(--surface-alt);
+    border-radius: var(--border-radius-pill);
+    letter-spacing: 0;
+    padding: 0 6px;
+    min-width: 2.8rem;
+    height: var(--btn-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .audio-controls .audio-btn.speed-btn {
+    width: 2.8rem;
+    min-width: 2.8rem;
+  }
+
+  /* ---------- Bouton Play/Pause central ---------- */
+
+  .audio-btn.play-main-btn {
+    background-color: var(--text-lighter);
+    color: var(--white);
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgba(26, 94, 37, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color var(--t-fast);
+  }
+
+  .audio-btn.play-main-btn.playing {
+    background-color: var(--active-green);
+  }
+
+  .audio-btn.play-main-btn:active {
+    background-color: var(--primary-dark);
+    transform: scale(0.95);
+  }
+
+  /* L'icône du Play est agrandie pour avoir le même poids visuel que les flèches */
+
+  .audio-btn.play-main-btn svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  /* Spinner blanc pour le bouton Play/Pause central */
+
+  .audio-btn.play-main-btn .spinner {
+    border-color: rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+  }
+
+  /* ---------- Mini-barre ---------- */
+
+  .audio-mini-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1200;
+    background: var(--mini-bar-bg);
+    backdrop-filter: blur(8px);
+    transform: translateY(0);
+    transition:
+      transform var(--t-base) ease,
+      opacity var(--t-base) ease;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .audio-mini-bar .mini-bar-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 10px;
+    flex-shrink: 0;
+    min-height: var(--footer-height);
+    box-sizing: border-box;
+  }
+
+  .audio-mini-bar.hidden {
+    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .audio-mini-bar .mini-bar-controls {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+    gap: var(--space-xs);
+  }
+
+  /* ---------- Icônes SVG (Mini-barre et Overlay) ---------- */
+
+  .audio-mini-bar .audio-btn svg,
+  .audio-controls .audio-btn svg {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+  }
+
+  .mini-bar-mem-line {
+    text-align: center;
+    font-size: var(--text-sm);
+    font-weight: bold;
+    color: var(--text);
+    padding: var(--space-xs) 10px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .audio-fab {
+    position: fixed;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    z-index: 1100;
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    background: var(--mini-bar-bg);
+    color: var(--primary);
+    font-size: var(--text-3xl);
+    border: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-heavy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform var(--t-fast),
+      opacity var(--t-fast);
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .audio-fab.hidden {
+    opacity: 0;
+    transform: scale(0);
+    pointer-events: none;
+  }
+
+  .audio-fab:active {
+    transform: scale(0.9);
+  }
+
+  .fab-indicator {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--text-lighter);
+    transition: background-color var(--t-fast);
+  }
+
+  .audio-fab.playing .fab-indicator {
+    background-color: var(--active-green);
+  }
+
+  .audio-status.error {
+    color: var(--color-red);
+  }
+
+  #audioOverlay .custom-select-dropdown {
+    display: none;
+  }
+
+  /* ---------- Marges du bas des feuilles audio / mémorisation ---------- */
+
+  #audioOverlay .overlay-body {
+    padding-bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .audio-aya-range .aya-range-ref {
+    direction: ltr;
+    unicode-bidi: isolate;
+    font-weight: 600;
+  }
+
+  /* ==================== AUDIO HORS LIGNE ==================== */
 
   .dl-progress {
     width: 100%;
@@ -2547,23 +2862,6 @@
     border-radius: var(--border-radius-lg);
   }
 
-  .offline-job[hidden] {
-    display: none;
-  }
-
-  .offline-job-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    width: 100%;
-  }
-
-  .offline-job-text {
-    min-width: 0;
-  }
-
-  .offline-job-main,
   .offline-reciter-main {
     flex: 1;
     min-width: 0;
@@ -2572,8 +2870,8 @@
     gap: 2px;
   }
 
-  .offline-job-main {
-    width: 100%;
+  .offline-job[hidden] {
+    display: none;
   }
 
   .offline-job-name {
@@ -2625,6 +2923,10 @@
     min-height: 36px;
     font-size: var(--text-sm);
     white-space: nowrap;
+  }
+
+  .offline-reciter-block .offline-list {
+    padding: 8px;
   }
 
   .offline-bar {
@@ -2749,27 +3051,10 @@
     background: var(--surface-alt);
   }
 
-  .offline-reciter-head::-webkit-details-marker {
-    display: none;
-  }
-
-  .offline-reciter-head::before {
-    content: "▾";
-    color: var(--text-lighter);
-  }
-
-  .offline-reciter-block:not([open]) .offline-reciter-head::before {
-    content: "◂";
-  }
-
   .offline-reciter-name {
     flex: 1;
     font-weight: 700;
     color: var(--text);
-  }
-
-  .offline-reciter-block .offline-list {
-    padding: 8px;
   }
 
   .offline-resume {
@@ -2820,45 +3105,6 @@
     border-top: 1px solid var(--border);
   }
 
-  .audio-sleep-pill.is-progress {
-    background: linear-gradient(to left, var(--primary-light) var(--p, 0%), var(--surface-alt) var(--p, 0%));
-    border-color: var(--primary);
-  }
-
-  .audio-sleep-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 14px;
-    font: inherit;
-    font-size: var(--text-sm);
-    color: var(--text);
-    background: var(--surface-alt);
-    border: 1px solid var(--border);
-    border-radius: var(--border-radius-pill);
-    cursor: pointer;
-    transition:
-      background var(--t-fast) ease,
-      color var(--t-fast) ease,
-      border-color var(--t-fast) ease;
-  }
-
-  .audio-sleep-pill:hover {
-    background: var(--primary-light);
-    border-color: var(--primary);
-  }
-
-  .audio-sleep-pill.active {
-    color: var(--white);
-    background: var(--primary);
-    border-color: var(--primary);
-  }
-
-  .audio-sleep-pill svg {
-    flex-shrink: 0;
-    margin-left: 6px;
-  }
-
   .offline-del-word {
     color: #c62828;
     font-weight: 700;
@@ -2868,221 +3114,25 @@
     color: #ff8a80;
   }
 
-  /* ---------- Bouton générique Audio ---------- */
-  .audio-btn {
-    font-size: var(--text-xl);
-    width: var(--btn-sm);
-    height: var(--btn-sm);
-    border: none;
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    line-height: 1;
-    transition:
-      var(--transition-default),
-      transform 0.1s;
-    -webkit-tap-highlight-color: transparent;
+  /* ==================== MÉMORISATION ==================== */
+
+  /* ---------- Feuille ---------- */
+  #memorizeOverlay .overlay-body {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
-  .audio-btn:active {
-    transform: scale(0.92);
-    background: var(--primary-light);
+  :is(#audioOverlay, #memorizeOverlay) .overlay-body>* {
+    padding-bottom: 0;
   }
 
-  .audio-btn:disabled {
-    opacity: 0.4;
-    pointer-events: none;
+  #audioOverlay .overlay-header,
+  #memorizeOverlay .overlay-header {
+    padding-top: max(var(--space-md), env(safe-area-inset-top, 0px));
+    padding-bottom: var(--space-md);
+    height: auto;
+    min-height: 3.75rem;
   }
 
-  /* ---------- Bouton de vitesse ---------- */
-  .audio-btn.speed-btn {
-    font-family: monospace;
-    font-size: var(--text-sm);
-    background: var(--surface-alt);
-    border-radius: var(--border-radius-pill);
-    letter-spacing: 0;
-    padding: 0 6px;
-    min-width: 2.8rem;
-    height: var(--btn-sm);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-  }
-
-  .audio-controls .audio-btn.speed-btn {
-    width: 2.8rem;
-    min-width: 2.8rem;
-  }
-
-  /* ---------- Bouton Play/Pause central ---------- */
-  .audio-btn.play-main-btn {
-    background-color: var(--text-lighter);
-    color: var(--white);
-    width: 2.8rem;
-    height: 2.8rem;
-    border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(26, 94, 37, 0.3);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    transition: background-color var(--t-fast);
-  }
-
-  .audio-btn.play-main-btn.playing {
-    background-color: var(--active-green);
-  }
-
-  .audio-btn.play-main-btn:active {
-    background-color: var(--primary-dark);
-    transform: scale(0.95);
-  }
-
-  /* L'icône du Play est agrandie pour avoir le même poids visuel que les flèches */
-  .audio-btn.play-main-btn svg {
-    display: block;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-  }
-
-  /* Spinner blanc pour le bouton Play/Pause central */
-  .audio-btn.play-main-btn .spinner {
-    border-color: rgba(255, 255, 255, 0.3);
-    border-top-color: var(--white);
-  }
-
-  /* ---------- Mini-barre ---------- */
-  .audio-mini-bar {
-    position: fixed;
-    inset: auto 0 0 0;
-    z-index: 1200;
-    background: var(--mini-bar-bg);
-    backdrop-filter: blur(8px);
-    transform: translateY(0);
-    transition:
-      transform var(--t-base) ease,
-      opacity var(--t-base) ease;
-    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    border-top: 1px solid var(--border);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .audio-mini-bar .mini-bar-bottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 5px 10px;
-    flex-shrink: 0;
-    min-height: var(--footer-height);
-    box-sizing: border-box;
-  }
-
-  .audio-mini-bar.hidden {
-    transform: translateY(100%);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .audio-mini-bar .mini-bar-controls {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: space-around;
-    gap: var(--space-xs);
-  }
-
-  /* ---------- Icônes SVG (Mini-barre et Overlay) ---------- */
-  .audio-mini-bar .audio-btn svg,
-  .audio-controls .audio-btn svg {
-    display: block;
-    width: 30px;
-    height: 30px;
-    flex-shrink: 0;
-  }
-
-  .mini-bar-mem-line {
-    text-align: center;
-    font-size: var(--text-sm);
-    font-weight: bold;
-    color: var(--text);
-    padding: var(--space-xs) 10px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-alt);
-  }
-
-  .audio-fab {
-    position: fixed;
-    bottom: calc(1rem + env(safe-area-inset-bottom));
-    left: 1rem;
-    z-index: 1100;
-    width: 3.2rem;
-    height: 3.2rem;
-    border-radius: 50%;
-    background: var(--mini-bar-bg);
-    color: var(--primary);
-    font-size: var(--text-3xl);
-    border: none;
-    cursor: pointer;
-    box-shadow: var(--shadow-heavy);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition:
-      transform var(--t-fast),
-      opacity var(--t-fast);
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  .audio-fab.hidden {
-    opacity: 0;
-    transform: scale(0);
-    pointer-events: none;
-  }
-
-  .audio-fab:active {
-    transform: scale(0.9);
-  }
-
-  .fab-indicator {
-    position: absolute;
-    top: 2px;
-    right: 2px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background-color: var(--text-lighter);
-    transition: background-color var(--t-fast);
-  }
-
-  .audio-fab.playing .fab-indicator {
-    background-color: var(--active-green);
-  }
-
-  .audio-status.error {
-    color: var(--color-red);
-  }
-
-  #audioOverlay .custom-select-dropdown {
-    display: none;
-  }
-
-  /* ====================   MÉMORISATION (Memorize Overlay)=============== */
-
-  /* ---------- Layout global de l'écran ---------- */
   .mem-overlay-body {
     display: flex;
     flex-direction: column;
@@ -3090,6 +3140,7 @@
     direction: rtl;
   }
 
+  /* ---------- Sélection sourate + aya ---------- */
   .mem-label {
     font-size: var(--text-sm);
     color: var(--text-light);
@@ -3098,7 +3149,6 @@
     font-weight: 600;
   }
 
-  /* ---------- Ligne : Sélecteur Sourate + Ayah ---------- */
   .aya-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -3107,23 +3157,81 @@
     width: 100%;
   }
 
-  /* ---------- Résumé (Nombre de lectures) ---------- */
-  .mem-summary {
+  .aya-label {
+    text-align: right;
+    margin-bottom: var(--space-sm);
+    font-weight: 600;
+    color: var(--text);
+    font-size: var(--text-sm);
+  }
+
+  /* ---------- Ligne réglages + résumé ---------- */
+  .mem-opts-row {
     width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .mem-summary {
+    display: flex;
+    justify-content: center;
     text-align: center;
     color: var(--text-light);
     font-size: var(--text-sm);
-    margin: var(--space-xs);
-    padding: var(--space-sm);
-    background: var(--surface-alt);
-    border-radius: var(--border-radius);
     line-height: 1.6;
-    display: flex;
-    justify-content: center;
   }
 
-  /* ---------- Panneau des réglages (utilisé dans le mini-overlay maintenant) ---------- */
-  /* ---------- Boutons "Chips" (Options) ---------- */
+  /* ---------- Zones cliquables ---------- */
+  .mem-settings-btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 0.35rem 0.9rem;
+    text-align: center;
+    cursor: pointer;
+    color: var(--primary);
+    font-size: var(--text-sm);
+    background: var(--primary-light);
+    border-radius: var(--border-radius-pill);
+  }
+
+  .mem-opts-row .mem-settings-btn {
+    margin: 0;
+  }
+
+  #memorizeOverlay #memOfflineBtn {
+    margin-top: 0.75rem;
+  }
+
+  /* ---------- Bouton Démarrer ---------- */
+  .mem-go {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto;
+    padding: var(--space-md);
+    font-family: inherit;
+    font-size: var(--text-md);
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .mem-go:active {
+    transform: scale(0.96);
+  }
+
+  /* ---------- Fenêtre des réglages (mini-overlay) ---------- */
   .mem-chips {
     display: flex;
     flex-wrap: wrap;
@@ -3159,46 +3267,21 @@
     font-weight: 600;
   }
 
-  .aya-label {
+  /* ==================== RÉCITATION ==================== */
+
+  #reciterSelect {
     text-align: right;
-    margin-bottom: var(--space-sm);
-    font-weight: 600;
-    color: var(--text);
-    font-size: var(--text-sm);
+    text-align-last: right;
   }
 
-  .mem-settings-btn {
-    display: block;
-    text-align: center;
-    cursor: pointer;
-    color: var(--primary);
-    font-weight: bold;
-    font-size: var(--text-sm);
-    margin: 0px auto 10px auto;
-    /* Marge équilibrée */
-    padding: var(--space-xs);
-  }
-
-  /* ---------- Bouton "Démarrer" (بدء) ---------- */
-  .audio-aya-range {
-    display: none;
-    justify-content: center;
-    align-items: center;
-    font-size: var(--text-sm);
-    font-family: "Segoe UI", Tahoma, sans-serif;
-    color: var(--text-light);
-    margin-top: 6px;
-    gap: 6px;
+  #reciterSelectWrap {
     width: 100%;
   }
 
-  .audio-aya-range .aya-range-ref {
-    direction: ltr;
-    unicode-bidi: isolate;
-    font-weight: 600;
-  }
+  /* ==================== ALLER À ET DIVERS ==================== */
 
   /* « Aller à » : sélecteurs et bouton sur la même ligne, titres de même style */
+
   .goto-row {
     display: flex;
     align-items: stretch;
@@ -3214,44 +3297,6 @@
     margin-top: var(--space-lg);
     padding-top: var(--space-md);
     border-top: 1px solid var(--border);
-  }
-
-  #audioOverlay,
-  #memorizeOverlay {
-    align-items: flex-end;
-    justify-content: center;
-    padding: 0;
-    overflow: hidden;
-  }
-
-  #audioOverlay .overlay-content,
-  #memorizeOverlay .overlay-content {
-    width: 100%;
-    max-width: none;
-    max-height: 88vh;
-    max-height: 88dvh;
-    height: auto;
-    flex: 0 0 auto;
-    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
-    overflow: hidden;
-    animation: sheet-up 0.25s ease-out;
-    position: relative;
-  }
-
-  #audioOverlay .overlay-body,
-  #memorizeOverlay .overlay-body {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px));
-    position: relative;
-  }
-
-  #audioOverlay .overlay-header,
-  #memorizeOverlay .overlay-header {
-    padding-top: max(var(--space-md), env(safe-area-inset-top, 0px));
-    padding-bottom: var(--space-md);
-    height: auto;
-    min-height: 3.75rem;
   }
 
   @keyframes sheet-up {
@@ -3910,7 +3955,7 @@
 }
 
 /* ============================================================
-   MENU CONTEXTUEL AYA (appui long)
+   MENU CONTEXTUEL AYA (appui long) et setting
    ============================================================ */
 @layer app {
 
@@ -4041,10 +4086,6 @@
     border-bottom: 7px solid var(--popup-bg);
   }
 
-}
-
-
-@layer app {
   .settings-body {
     display: flex;
     flex-direction: column;
