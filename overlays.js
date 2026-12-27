@@ -1090,7 +1090,7 @@ class OverlayManager {
   <div class="aya-label">الانتقال إلى صفحة (1-604)</div>
   <div class="page-input-row">
     <input type="tel" id="goPageField" class="search-input"
-           inputmode="numeric" pattern="[0-9]*" placeholder="1-604">
+           inputmode="numeric" pattern="[0-9]*" placeholder="604-1">
     <button type="button" class="confirm-btn ok" id="goPageBtn">اذهب</button>
   </div>`;
 
@@ -1136,18 +1136,18 @@ class OverlayManager {
     const refresh = () => {
       const s = A.surahs().find((x) => Number(x.s_id) === Number(pos.s));
       sBtn.querySelector(".custom-select-val").textContent = `${pos.s}. ${s?.name || ""}`;
-      ayaField.placeholder = `1-${maxAya()}`;
+      ayaField.placeholder = `${maxAya()}-1`;
       ayaField.value = String(pos.a);
     };
     refresh();
 
     sBtn.addEventListener("click", () =>
-      window.Picker.open(
-        APP_TEXTS.pickSurah,
-        A.surahs().map((s) => ({ value: s.s_id, label: `${s.s_id}. ${s.name}` })),
-        pos.s,
-        (v) => { pos.s = +v; pos.a = 1; refresh(); syncPage(); },
-      ),
+      window.Picker.openSurahs(pos.s, (v) => {
+        pos.s = +v;
+        pos.a = 1;
+        refresh();
+        syncPage();
+      }),
     );
 
     ayaField.addEventListener("focus", () => ayaField.select?.());

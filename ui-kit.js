@@ -581,8 +581,74 @@ window.Picker = (() => {
       e.stopPropagation();
       fromList(listId, title);
     });
+  // ----- Picker des sourates avec recherche (style minimaliste) -----
+  const _normSurah = (t) =>
+    (window.tafsirManager?.normalizeArabic?.(t) ?? String(t ?? ""))
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+      .replace(/^سوره\s+/, "")
+      .trim();
 
-  return { open, close, fromList, bindButton };
+  const _toLatinDigits = (s) =>
+    String(s).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+
+  const openSurahs = (current, onSelect) => {
+    const all = (window.quranCalculator?.getAllSurahs?.() || []).map((s) => ({
+      id: Number(s.s_id),
+      name: s.name,
+      label: `${s.s_id}. ${s.name}`,
+    }));
+
+    show(APP_TEXTS.pickSurah, () => {
+      const wrap = AppUtils.el("div");
+      const search = AppUtils.el("input", "search-input");
+      search.type = "search";
+      search.placeholder = "بحث عن سورة";
+      search.autocomplete = "off";
+      search.setAttribute("enterkeyhint", "search");
+      search.style.marginBottom = "8px";
+
+      const list = AppUtils.el("div");
+
+      const renderList = (raw) => {
+        const q = _normSurah(_toLatinDigits(raw));
+        const isNumber = /^\d+$/.test(q);
+        const filtered = !q
+          ? all
+          : all.filter((s) =>
+            isNumber
+              ? String(s.id).startsWith(String(Number(q)))
+              : _normSurah(s.name).includes(q),
+          );
+
+        list.replaceChildren(
+          ...filtered.map((s) =>
+            row(s.label, {
+              current: String(s.id) === String(current),
+              onClick: () => {
+                close();
+                onSelect(s.id);
+              },
+            }),
+          ),
+        );
+
+        if (filtered.length === 0) {
+          list.appendChild(AppUtils.el("div", "empty-message", "لا توجد نتائج"));
+        }
+      };
+
+      renderList("");
+      search.addEventListener("input", () => renderList(search.value));
+      search.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") search.blur();
+      });
+
+      wrap.append(search, list);
+      requestAnimationFrame(() => search.focus());
+      return [wrap];
+    });
+  };
+  return { open, close, fromList, bindButton, openSurahs };
 })();
 
 // ============================================================
