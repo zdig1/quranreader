@@ -520,15 +520,27 @@ window.Picker = (() => {
     return r;
   };
 
-  const show = (title, build) => {
+  const show = (title, build, opts = {}) => {
     const b = ensure();
     b.querySelector(".mini-overlay-title").textContent = title;
     const body = b.querySelector(".mini-overlay-body");
+
+    body.removeAttribute("style");
+
+    if (opts.flexBody) {
+      body.style.display = "flex";
+      body.style.flexDirection = "column";
+      body.style.overflowY = "hidden";
+      body.style.padding = "0";
+      body.style.minHeight = "0";
+      body.style.flex = "1 1 auto";
+    }
+
     const render = (keepScroll) => {
       const scrollTop = body.scrollTop;
       body.replaceChildren(...build(render));
       if (keepScroll) body.scrollTop = scrollTop;
-      else centerCurrent(body);
+      else if (body.scrollHeight > body.clientHeight) centerCurrent(body);
     };
     b.classList.add("show");
     render(false);
@@ -581,6 +593,112 @@ window.Picker = (() => {
       e.stopPropagation();
       fromList(listId, title);
     });
+
+  // ---------- Picker "searchable" générique ----------
+  const _searchablePicker = (opts) => {
+    const {
+      title,
+      current,
+      items,
+      inputType = "search",
+      placeholder = "",
+      rtlPlaceholder = null,
+      filter = () => true,
+      validate = null,
+      onSelect,
+    } = opts;
+
+    const rtl = document.documentElement.dir === "rtl";
+
+    show(title, () => {
+      const wrap = AppUtils.el("div");
+      wrap.style.display = "flex";
+      wrap.style.flexDirection = "column";
+      wrap.style.flex = "1 1 auto";
+      wrap.style.minHeight = "0";
+      wrap.style.padding = "var(--space-sm) var(--space-lg)";
+
+      const search = AppUtils.el("input", "search-input");
+      search.type = inputType;
+      if (inputType === "tel") {
+        search.inputMode = "numeric";
+        search.pattern = "[0-9]*";
+      }
+      search.placeholder = rtl && rtlPlaceholder ? rtlPlaceholder : placeholder;
+      search.autocomplete = "off";
+      search.setAttribute("enterkeyhint", inputType === "tel" ? "go" : "search");
+      search.style.flexShrink = "0";
+      search.style.textAlign = rtl ? "right" : "left";
+      search.style.marginBottom = "8px";
+
+      const list = AppUtils.el("div");
+      list.style.overflowY = "auto";
+      list.style.flex = "1 1 auto";
+      list.style.minHeight = "0";
+      list.style.webkitOverflowScrolling = "touch";
+
+      const renderList = (raw) => {
+        const filtered = !raw ? items : items.filter((it) => filter(raw, it));
+        list.replaceChildren(
+          ...filtered.map((it) =>
+            row(it.label, {
+              current: String(it.value) === String(current),
+              onClick: () => {
+                close();
+                onSelect(it.value);
+              },
+            }),
+          ),
+        );
+        if (!filtered.length) {
+          list.appendChild(AppUtils.el("p", "empty-message", "لا توجد نتائج"));
+        }
+      };
+
+      const trySelectFromInput = () => {
+        const raw = search.value;
+        if (!raw) return;
+        if (typeof validate === "function") {
+          const res = validate(raw);
+          if (!res?.ok) {
+            if (res?.message) AppUtils.toast(res.message, 1500);
+            search.focus();
+            return;
+          }
+          close();
+          onSelect(res.value);
+          return;
+        }
+        const hit = items.find((it) => String(it.value) === String(raw).trim());
+        if (hit) {
+          close();
+          onSelect(hit.value);
+        }
+      };
+
+      renderList("");
+      search.addEventListener("input", () => renderList(search.value));
+      search.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          trySelectFromInput();
+        }
+      });
+
+      wrap.append(search, list);
+
+      requestAnimationFrame(() => {
+        search.focus();
+        requestAnimationFrame(() => {
+          const selected = list.querySelector(".choice-current");
+          if (selected) AppUtils.centerIn(list, selected, 1 / 3);
+        });
+      });
+
+      return [wrap];
+    }, { flexBody: true });
+  };
+
   // ----- Picker des sourates avec recherche (style minimaliste) -----
   const _normSurah = (t) =>
     (window.tafsirManager?.normalizeArabic?.(t) ?? String(t ?? ""))
@@ -593,62 +711,92 @@ window.Picker = (() => {
 
   const openSurahs = (current, onSelect) => {
     const all = (window.quranCalculator?.getAllSurahs?.() || []).map((s) => ({
-      id: Number(s.s_id),
-      name: s.name,
+      value: Number(s.s_id),
       label: `${s.s_id}. ${s.name}`,
+      name: s.name,
     }));
 
-    show(APP_TEXTS.pickSurah, () => {
-      const wrap = AppUtils.el("div");
-      const search = AppUtils.el("input", "search-input");
-      search.type = "search";
-      search.placeholder = "بحث عن سورة";
-      search.autocomplete = "off";
-      search.setAttribute("enterkeyhint", "search");
-      search.style.marginBottom = "8px";
-
-      const list = AppUtils.el("div");
-
-      const renderList = (raw) => {
+    _searchablePicker({
+      title: APP_TEXTS.pickSurah,
+      current,
+      items: all,
+      inputType: "search",
+      placeholder: "بحث عن سورة",
+      filter: (raw, it) => {
         const q = _normSurah(_toLatinDigits(raw));
         const isNumber = /^\d+$/.test(q);
-        const filtered = !q
-          ? all
-          : all.filter((s) =>
-            isNumber
-              ? String(s.id).startsWith(String(Number(q)))
-              : _normSurah(s.name).includes(q),
-          );
-
-        list.replaceChildren(
-          ...filtered.map((s) =>
-            row(s.label, {
-              current: String(s.id) === String(current),
-              onClick: () => {
-                close();
-                onSelect(s.id);
-              },
-            }),
-          ),
-        );
-
-        if (filtered.length === 0) {
-          list.appendChild(AppUtils.el("div", "empty-message", "لا توجد نتائج"));
-        }
-      };
-
-      renderList("");
-      search.addEventListener("input", () => renderList(search.value));
-      search.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") search.blur();
-      });
-
-      wrap.append(search, list);
-      requestAnimationFrame(() => search.focus());
-      return [wrap];
+        return isNumber
+          ? String(it.value).startsWith(String(Number(q)))
+          : _normSurah(it.name).includes(q);
+      },
+      onSelect,
     });
   };
-  return { open, close, fromList, bindButton, openSurahs };
+
+  const openAyah = (total, current, onSelect) => {
+    const items = Array.from({ length: total || 1 }, (_, i) => ({
+      value: i + 1,
+      label: `${APP_TEXTS.ayahWord} ${i + 1}`,
+    }));
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+
+    _searchablePicker({
+      title: APP_TEXTS.pickAyah,
+      current,
+      items,
+      inputType: "tel",
+      placeholder: `1-${total}`,
+      rtlPlaceholder: `${total}-1`,
+      filter: (raw, it) => {
+        const q = toLatin(raw).trim();
+        if (!/^\d+$/.test(q)) return true;
+        return String(it.value).startsWith(q);
+      },
+      validate: (raw) => {
+        const n = parseInt(toLatin(raw), 10);
+        if (!Number.isInteger(n) || n < 1 || n > total) {
+          return { ok: false, message: `⚠️ 1-${total}` };
+        }
+        return { ok: true, value: n };
+      },
+      onSelect,
+    });
+  };
+
+  const openPage = (current, onSelect) => {
+    const total = APP_CFG.TOTAL_PAGES;
+    const items = Array.from({ length: total }, (_, i) => ({
+      value: i + 1,
+      label: `${APP_TEXTS.pageShort} ${i + 1}`,
+    }));
+    const toLatin = (s) =>
+      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+
+    _searchablePicker({
+      title: APP_TEXTS.pickPage,
+      current,
+      items,
+      inputType: "tel",
+      placeholder: `1-${total}`,
+      rtlPlaceholder: `${total}-1`,
+      filter: (raw, it) => {
+        const q = toLatin(raw).trim();
+        if (!/^\d+$/.test(q)) return true;
+        return String(it.value).startsWith(q);
+      },
+      validate: (raw) => {
+        const n = parseInt(toLatin(raw), 10);
+        if (!Number.isInteger(n) || n < 1 || n > total) {
+          return { ok: false, message: `⚠️ 1-${total}` };
+        }
+        return { ok: true, value: n };
+      },
+      onSelect,
+    });
+  };
+
+  return { open, close, fromList, bindButton, openSurahs, openAyah, openPage };
 })();
 
 // ============================================================
@@ -682,30 +830,20 @@ window.AyaPicker = (() => {
     };
 
     sBtn.addEventListener("click", () =>
-      window.Picker.open(
-        APP_TEXTS.pickSurah,
-        surahs().map((s) => ({ value: s.s_id, label: surahLabel(s.s_id) })),
-        p.s,
-        (v) => {
-          p.s = +v;
-          p.a = 1;
-          refresh();
-          onChange?.(id);
-        },
-      ),
+      window.Picker.openSurahs(p.s, (v) => {
+        p.s = +v;
+        p.a = 1;
+        refresh();
+        onChange?.(id);
+      }),
     );
 
     aBtn.addEventListener("click", () =>
-      window.Picker.open(
-        APP_TEXTS.pickAyah,
-        Array.from({ length: totalOf(p.s) || 1 }, (_, i) => ({ value: i + 1, label: ayaLabel(i + 1) })),
-        p.a,
-        (v) => {
-          p.a = +v;
-          refresh();
-          onChange?.(id);
-        },
-      ),
+      window.Picker.openAyah(totalOf(p.s) || 1, p.a, (v) => {
+        p.a = +v;
+        refresh();
+        onChange?.(id);
+      }),
     );
 
     return { refresh };

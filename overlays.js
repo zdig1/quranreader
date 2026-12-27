@@ -1116,8 +1116,10 @@ class OverlayManager {
     };
     field.addEventListener("focus", selectAll);
     field.addEventListener("click", () => {
-      if (document.activeElement === field &&
-        field.selectionStart === field.selectionEnd) selectAll();
+      const cur = parseInt(toLatin(field.value), 10);
+      window.Picker.openPage(AppUtils.isValidPage(cur) ? cur : 1, (v) => {
+        field.value = String(v);
+      });
     });
 
     const ayaField = body.querySelector("#goAyaField");
@@ -1149,7 +1151,13 @@ class OverlayManager {
         syncPage();
       }),
     );
-
+    ayaField.addEventListener("click", () => {
+      window.Picker.openAyah(maxAya(), pos.a, (v) => {
+        pos.a = +v;
+        ayaField.value = String(pos.a);
+        syncPage();
+      });
+    });
     ayaField.addEventListener("focus", () => ayaField.select?.());
     ayaField.addEventListener("input", () => {
       const v = parseInt(toLatin(ayaField.value), 10);
