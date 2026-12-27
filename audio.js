@@ -187,9 +187,18 @@ class QuranAudioPlayer {
     this._memTimer = null;
   }
 
+  // Texte des boutons sourate / verset / page
   _syncSurahAyaSelects() {
-    CustomSelect.set("surahSelectAudio", this.currentSurah);
-    CustomSelect.set("ayaSelectAudio", this.currentAyah);
+    if (!this.currentSurah) return;
+    const A = window.AyaPicker;
+    const set = (id, text) => {
+      const val = document.querySelector(`#${id} .custom-select-val`);
+      if (val) val.textContent = text;
+    };
+    set("surahSelectAudio", A.surahLabel(this.currentSurah));
+    set("ayaSelectAudio", A.ayaLabel(this.currentAyah));
+    const page = this._getPageForAya(this.currentSurah, this.currentAyah);
+    if (page) set("pageSelectAudio", `${APP_TEXTS.pageShort} ${page}`);
   }
 
   _refreshDisplay() {
@@ -985,9 +994,9 @@ class QuranAudioPlayer {
         </div> 
         
         <div class="audio-select-row audio-select-grid">
-          ${CustomSelect.markup("surahSelectAudio", APP_TEXTS.pickSurah)}
-          ${CustomSelect.markup("ayaSelectAudio", APP_TEXTS.pickAyah)}
-          ${CustomSelect.markup("pageSelectAudio", APP_TEXTS.pickPage)}
+          ${CustomSelect.button("surahSelectAudio", APP_TEXTS.pickSurah)}
+          ${CustomSelect.button("ayaSelectAudio", APP_TEXTS.pickAyah)}
+          ${CustomSelect.button("pageSelectAudio", APP_TEXTS.pickPage)}
         </div>
 
         <div id="audioStatus" class="audio-status"></div>
@@ -1054,8 +1063,6 @@ class QuranAudioPlayer {
     }
 
     this._cacheElements();
-    this._populatePageSelect();
-    this._populateSurahSelect();
     this._populateReciterSelect(this.currentRiwaya);
 
     if (!this.currentReciter) {
@@ -1281,13 +1288,6 @@ class QuranAudioPlayer {
 
   // ---------- Sourates ----------
 
-  _populateSurahSelect() {
-    CustomSelect.fill(
-      "surahSelectAudio",
-      CustomSelect.surahOptions((val) => this._setSurah(val, 1)),
-    );
-  }
-
   _setSurah(surahId, ayah = 1) {
     if (this._mem && !this._memInternal) this._memExit();
     const s = this._surah(surahId);
@@ -1296,43 +1296,10 @@ class QuranAudioPlayer {
     this.currentAyah = parseInt(ayah, 10) || 1;
     this.totalAyahs = s.verses_count;
 
-    const page = this._getPageForAya(this.currentSurah, this.currentAyah);
-    if (page) CustomSelect.set("pageSelectAudio", page);
     this._syncSurahAyaSelects();
-    this._populateAyaSelect(surahId);
-    CustomSelect.set("ayaSelectAudio", this.currentAyah);
 
     this._refreshDisplay();
     if (this.isPlaying) this._updateMediaNotification();
-  }
-
-  _populateAyaSelect(surahId) {
-    if (!surahId || !this._surah(surahId)) {
-      CustomSelect.fill("ayaSelectAudio", [
-        { value: "", label: APP_TEXTS.pickAyah, onSelect: () => { } },
-      ]);
-      return;
-    }
-    CustomSelect.fill(
-      "ayaSelectAudio",
-      CustomSelect.ayahOptions(surahId, (val) => {
-        this.currentAyah = parseInt(val, 10);
-        this._updateCurrentDisplay();
-      }),
-    );
-  }
-
-  _populatePageSelect() {
-    const options = CustomSelect.pageOptions((val) =>
-      this._handlePageChange({ target: { value: val } }),
-    );
-    CustomSelect.fill(
-      "pageSelectAudio",
-      options.map((o) => ({
-        ...o,
-        label: `${APP_TEXTS.pageShort} ${o.value}`,
-      })),
-    );
   }
 
   _surah(id) {
@@ -1696,7 +1663,7 @@ class QuranAudioPlayer {
 
     if (this.currentAyah > 1) {
       this.currentAyah--;
-      CustomSelect.set("ayaSelectAudio", this.currentAyah);
+      this._syncSurahAyaSelects();
       if (this.isPlaying) this.play();
       else this._afterNavigate();
     } else if (this.currentSurah > 1) {
@@ -1870,12 +1837,7 @@ class QuranAudioPlayer {
     if (!document.getElementById("reciterSelectList")) return;
     if (this.currentReciter)
       CustomSelect.set("reciterSelect", this.currentReciter.id);
-    if (this.currentSurah) {
-      CustomSelect.set("surahSelectAudio", this.currentSurah);
-      this._populateAyaSelect(this.currentSurah);
-      if (this.currentAyah)
-        CustomSelect.set("ayaSelectAudio", this.currentAyah);
-    }
+    this._syncSurahAyaSelects();
     const dur = this.audioElement?.duration || 0;
     const cur = this.audioElement?.currentTime || 0;
     if (this.elements.progressBar)
@@ -2010,13 +1972,14 @@ class QuranAudioPlayer {
         action();
       });
 
+    e.overlaySpeedBtn?.addEventListener("click", () => this.cycleSpeed());
     P?.bindButton(e.reciterSelect, "reciterSelectList", "اختر القارئ");
     on(e.surahSelect, () =>
       A.pickSurah(this.currentSurah || 1, (s) => this._setSurah(s, 1)),
     );
     on(e.ayaSelect, () =>
-      A.pickAya(this.currentSurah || 1, this.currentAyah || 1, (a) => {
-        this.currentAyah = a;
+      A.pickAya(this.currentSurah || 1, this.currentAyah || 1, (v) => {
+        this.currentAyah = v;
         this._syncSurahAyaSelects();
         this._updateCurrentDisplay();
       }),
@@ -2025,8 +1988,6 @@ class QuranAudioPlayer {
       const page = this._getPageForAya(this.currentSurah, this.currentAyah) || 1;
       P?.openPage(page, (v) => this._handlePageChange({ target: { value: v } }));
     });
-
-    e.overlaySpeedBtn?.addEventListener("click", () => this.cycleSpeed());
     e.playPauseBtn?.addEventListener("click", () => this.togglePlay());
     e.stopBtn?.addEventListener("click", () => this.stop());
     e.prevSurahBtn?.addEventListener("click", () => this.prevSurah());
@@ -2196,13 +2157,7 @@ class QuranAudioPlayer {
       }
     }
 
-    if (this.currentSurah) {
-      const page = this._getPageForAya(this.currentSurah, this.currentAyah);
-      requestAnimationFrame(() => {
-        this._syncSurahAyaSelects();
-        if (page) CustomSelect.set("pageSelectAudio", page);
-      });
-    }
+    requestAnimationFrame(() => this._syncSurahAyaSelects());
     this._syncMiniBar();
     this._updateOfflineUI();
   }

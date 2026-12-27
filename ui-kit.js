@@ -361,13 +361,18 @@ class CustomSelect {
     });
   }
 
-  static markup(id, placeholder) {
+  // Bouton seul (ouvre un picker commun)
+  static button(id, placeholder) {
     return `<div class="custom-select" id="${id}Wrap">
       <button type="button" class="custom-select-btn" id="${id}">
         <span class="custom-select-val">${AppUtils.esc(placeholder)}</span><span class="custom-select-arrow">▾</span>
       </button>
-      <div class="custom-select-dropdown" id="${id}List"></div>
     </div>`;
+  }
+
+  // Bouton avec liste (récitateurs)
+  static markup(id, placeholder) {
+    return CustomSelect.button(id, placeholder).replace(/<\/div>$/, `<div class="custom-select-dropdown" id="${id}List"></div></div>`);
   }
 
   static render(listId, options) {
@@ -448,32 +453,6 @@ class CustomSelect {
 
   static get(id) {
     return CustomSelect.getValue(`${id}List`);
-  }
-
-  static surahOptions(onSelect) {
-    const surahs = window.quranCalculator?.getAllSurahs?.() || [];
-    return surahs.map((s) => ({
-      value: String(s.s_id),
-      label: `${s.s_id}. ${s.name}`,
-      onSelect,
-    }));
-  }
-
-  static ayahOptions(surahId, onSelect) {
-    const total = window.AyaPicker?.totalOf(Number(surahId)) || 0;
-    return Array.from({ length: total }, (_, i) => ({
-      value: String(i + 1),
-      label: `${APP_TEXTS.ayahWord} ${i + 1}`,
-      onSelect,
-    }));
-  }
-
-  static pageOptions(onSelect) {
-    return Array.from({ length: APP_CFG.TOTAL_PAGES }, (_, i) => ({
-      value: String(i + 1),
-      label: `الصفحة ${i + 1}`,
-      onSelect,
-    }));
   }
 }
 
@@ -773,7 +752,7 @@ window.AyaPicker = (() => {
   const surahLabel = (id) => `${id}. ${surahOf(id)?.name || ""}`;
   const ayaLabel = (a) => `${APP_TEXTS.ayahWord} ${a}`;
 
-  // Règles communes (mémorisation et audio)
+  // Règles communes (mémorisation, audio, « Aller à »)
   const pickSurah = (current, done) =>
     window.Picker.openSurahs(current, (v) => done(Number(v)));
   const pickAya = (s, current, done) =>

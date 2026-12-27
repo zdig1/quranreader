@@ -1130,24 +1130,23 @@ class OverlayManager {
     };
 
     const refresh = () => {
-      const s = A.surahs().find((x) => Number(x.s_id) === Number(pos.s));
-      sBtn.querySelector(".custom-select-val").textContent = `${pos.s}. ${s?.name || ""}`;
+      sBtn.querySelector(".custom-select-val").textContent = A.surahLabel(pos.s);
       ayaField.placeholder = `${maxAya()}-1`;
       ayaField.value = String(pos.a);
     };
     refresh();
 
     sBtn.addEventListener("click", () =>
-      window.Picker.openSurahs(pos.s, (v) => {
-        pos.s = +v;
+      A.pickSurah(pos.s, (s) => {
+        pos.s = s;
         pos.a = 1;
         refresh();
         syncPage();
       }),
     );
     ayaField.addEventListener("click", () => {
-      window.Picker.openAyah(maxAya(), pos.a, (v) => {
-        pos.a = +v;
+      A.pickAya(pos.s, pos.a, (v) => {
+        pos.a = v;
         ayaField.value = String(pos.a);
         syncPage();
       });
