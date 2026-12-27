@@ -220,6 +220,20 @@ const AppUtils = {
     };
   },
 
+  toLatinDigits(s) {
+    return String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+  },
+
+  matchSurah(raw, id, name) {
+    const norm = (t) =>
+      (window.tafsirManager?.normalizeArabic?.(t) ?? String(t ?? ""))
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/^سوره\s+/, "")
+        .trim();
+    const q = norm(AppUtils.toLatinDigits(raw));
+    return /^\d+$/.test(q) ? String(id).startsWith(String(Number(q))) : norm(name).includes(q);
+  },
+
   formatBytes(bytes) {
     const n = Number(bytes);
     if (!Number.isFinite(n) || n <= 0) return "0 ك.ب";
@@ -669,7 +683,7 @@ window.Picker = (() => {
           onSelect(res.value);
           return;
         }
-        const hit = items.find((it) => String(it.value) === String(raw).trim());
+        const hit = items.find((it) => filter(raw, it));
         if (hit) {
           close();
           onSelect(hit.value);
@@ -700,15 +714,6 @@ window.Picker = (() => {
   };
 
   // ----- Picker des sourates avec recherche (style minimaliste) -----
-  const _normSurah = (t) =>
-    (window.tafsirManager?.normalizeArabic?.(t) ?? String(t ?? ""))
-      .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-      .replace(/^سوره\s+/, "")
-      .trim();
-
-  const _toLatinDigits = (s) =>
-    String(s).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
-
   const openSurahs = (current, onSelect) => {
     const all = (window.quranCalculator?.getAllSurahs?.() || []).map((s) => ({
       value: Number(s.s_id),
@@ -722,79 +727,35 @@ window.Picker = (() => {
       items: all,
       inputType: "search",
       placeholder: "بحث عن سورة",
-      filter: (raw, it) => {
-        const q = _normSurah(_toLatinDigits(raw));
-        const isNumber = /^\d+$/.test(q);
-        return isNumber
-          ? String(it.value).startsWith(String(Number(q)))
-          : _normSurah(it.name).includes(q);
-      },
+      filter: (raw, it) => AppUtils.matchSurah(raw, it.value, it.name),
       onSelect,
     });
   };
 
-  const openAyah = (total, current, onSelect) => {
-    const items = Array.from({ length: total || 1 }, (_, i) => ({
-      value: i + 1,
-      label: `${APP_TEXTS.ayahWord} ${i + 1}`,
-    }));
-    const toLatin = (s) =>
-      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
-
+  const openNumber = (title, word, total, current, onSelect) => {
+    const n = (raw) => parseInt(AppUtils.toLatinDigits(raw), 10);
     _searchablePicker({
-      title: APP_TEXTS.pickAyah,
+      title,
       current,
-      items,
+      items: Array.from({ length: total || 1 }, (_, i) => ({ value: i + 1, label: `${word} ${i + 1}` })),
       inputType: "tel",
       placeholder: `1-${total}`,
       rtlPlaceholder: `${total}-1`,
       filter: (raw, it) => {
-        const q = toLatin(raw).trim();
-        if (!/^\d+$/.test(q)) return true;
-        return String(it.value).startsWith(q);
+        const q = AppUtils.toLatinDigits(raw).trim();
+        return !/^\d+$/.test(q) || String(it.value).startsWith(q);
       },
-      validate: (raw) => {
-        const n = parseInt(toLatin(raw), 10);
-        if (!Number.isInteger(n) || n < 1 || n > total) {
-          return { ok: false, message: `⚠️ 1-${total}` };
-        }
-        return { ok: true, value: n };
-      },
+      validate: (raw) =>
+        n(raw) >= 1 && n(raw) <= total ? { ok: true, value: n(raw) } : { ok: false, message: `⚠️ 1-${total}` },
       onSelect,
     });
   };
 
-  const openPage = (current, onSelect) => {
-    const total = APP_CFG.TOTAL_PAGES;
-    const items = Array.from({ length: total }, (_, i) => ({
-      value: i + 1,
-      label: `${APP_TEXTS.pageShort} ${i + 1}`,
-    }));
-    const toLatin = (s) =>
-      String(s).replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632));
+  const openAyah = (total, current, onSelect) =>
+    openNumber(APP_TEXTS.pickAyah, APP_TEXTS.ayahWord, total, current, onSelect);
 
-    _searchablePicker({
-      title: APP_TEXTS.pickPage,
-      current,
-      items,
-      inputType: "tel",
-      placeholder: `1-${total}`,
-      rtlPlaceholder: `${total}-1`,
-      filter: (raw, it) => {
-        const q = toLatin(raw).trim();
-        if (!/^\d+$/.test(q)) return true;
-        return String(it.value).startsWith(q);
-      },
-      validate: (raw) => {
-        const n = parseInt(toLatin(raw), 10);
-        if (!Number.isInteger(n) || n < 1 || n > total) {
-          return { ok: false, message: `⚠️ 1-${total}` };
-        }
-        return { ok: true, value: n };
-      },
-      onSelect,
-    });
-  };
+  const openPage = (current, onSelect) =>
+    openNumber(APP_TEXTS.pickPage, APP_TEXTS.pageShort, APP_CFG.TOTAL_PAGES, current, onSelect);
 
   return { open, close, fromList, bindButton, openSurahs, openAyah, openPage };
 })();
@@ -811,6 +772,12 @@ window.AyaPicker = (() => {
   const surahStartPage = (id) => surahOf(id)?.page_start || null;
   const surahLabel = (id) => `${id}. ${surahOf(id)?.name || ""}`;
   const ayaLabel = (a) => `${APP_TEXTS.ayahWord} ${a}`;
+
+  // Règles communes (mémorisation et audio)
+  const pickSurah = (current, done) =>
+    window.Picker.openSurahs(current, (v) => done(Number(v)));
+  const pickAya = (s, current, done) =>
+    window.Picker.openAyah(totalOf(s) || 1, current, (v) => done(Number(v)));
 
   const pickBtn = (id, label) =>
     `<button type="button" class="custom-select-btn" id="${id}"><span class="custom-select-val">${AppUtils.esc(label)}</span><span class="custom-select-arrow">▾</span></button>`;
@@ -830,8 +797,8 @@ window.AyaPicker = (() => {
     };
 
     sBtn.addEventListener("click", () =>
-      window.Picker.openSurahs(p.s, (v) => {
-        p.s = +v;
+      pickSurah(p.s, (s) => {
+        p.s = s;
         p.a = 1;
         refresh();
         onChange?.(id);
@@ -839,8 +806,8 @@ window.AyaPicker = (() => {
     );
 
     aBtn.addEventListener("click", () =>
-      window.Picker.openAyah(totalOf(p.s) || 1, p.a, (v) => {
-        p.a = +v;
+      pickAya(p.s, p.a, (a) => {
+        p.a = a;
         refresh();
         onChange?.(id);
       }),
@@ -861,7 +828,7 @@ window.AyaPicker = (() => {
     return { s: surah?.s_id || 1, a: 1 };
   };
 
-  return { surahs, totalOf, surahStartPage, pairHtml, bindPair, currentPos };
+  return { surahs, totalOf, surahStartPage, surahLabel, ayaLabel, pickSurah, pickAya, pairHtml, bindPair, currentPos };
 })();
 
 // ============================================================

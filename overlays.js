@@ -304,17 +304,11 @@ class OverlayManager {
     const container = this.overlays.surahs?.content;
     const calc = window.quranCalculator;
     if (!container || !calc) return;
-    const norm = (t) =>
-      (window.tafsirManager?.normalizeArabic?.(t) ?? String(t ?? ""))
-        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
-        .replace(/^سوره\s+/, "")
-        .trim();
-    const q = norm(String(raw).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-    const isNumber = /^\d+$/.test(q);
+    const q = String(raw).trim();
     let shown = 0;
     container.querySelectorAll(".item-surah").forEach((el) => {
       const id = Number(el.dataset.surahId);
-      const ok = !q || (isNumber ? String(id).startsWith(String(Number(q))) : norm(calc.getSurah(id)?.name).includes(q));
+      const ok = !q || AppUtils.matchSurah(q, id, calc.getSurah(id)?.name);
       el.style.display = ok ? "" : "none";
       if (ok && el.closest(".surah-section-all")) shown++;
     });
@@ -1124,7 +1118,7 @@ class OverlayManager {
 
     const ayaField = body.querySelector("#goAyaField");
     const sBtn = body.querySelector("#goS");
-    const toLatin = (s) => String(s).replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632);
+    const toLatin = AppUtils.toLatinDigits;
     const maxAya = () => A.totalOf(pos.s) || 1;
 
     const syncPage = () => {

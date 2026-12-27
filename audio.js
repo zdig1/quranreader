@@ -2003,12 +2003,30 @@ class QuranAudioPlayer {
     this._overlayEventsAttached = true;
     const e = this.elements;
     const P = window.Picker;
+    const A = window.AyaPicker;
+    const on = (btn, action) =>
+      btn?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        action();
+      });
+
+    P?.bindButton(e.reciterSelect, "reciterSelectList", "اختر القارئ");
+    on(e.surahSelect, () =>
+      A.pickSurah(this.currentSurah || 1, (s) => this._setSurah(s, 1)),
+    );
+    on(e.ayaSelect, () =>
+      A.pickAya(this.currentSurah || 1, this.currentAyah || 1, (a) => {
+        this.currentAyah = a;
+        this._syncSurahAyaSelects();
+        this._updateCurrentDisplay();
+      }),
+    );
+    on(e.pageSelect, () => {
+      const page = this._getPageForAya(this.currentSurah, this.currentAyah) || 1;
+      P?.openPage(page, (v) => this._handlePageChange({ target: { value: v } }));
+    });
 
     e.overlaySpeedBtn?.addEventListener("click", () => this.cycleSpeed());
-    P?.bindButton(e.reciterSelect, "reciterSelectList", "اختر القارئ");
-    P?.bindButton(e.surahSelect, "surahSelectAudioList", APP_TEXTS.pickSurah);
-    P?.bindButton(e.ayaSelect, "ayaSelectAudioList", APP_TEXTS.pickAyah);
-    P?.bindButton(e.pageSelect, "pageSelectAudioList", APP_TEXTS.pickPage);
     e.playPauseBtn?.addEventListener("click", () => this.togglePlay());
     e.stopBtn?.addEventListener("click", () => this.stop());
     e.prevSurahBtn?.addEventListener("click", () => this.prevSurah());
