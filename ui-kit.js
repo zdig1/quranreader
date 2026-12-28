@@ -681,7 +681,6 @@ window.Picker = (() => {
       wrap.append(search, list);
 
       requestAnimationFrame(() => {
-        search.focus();
         requestAnimationFrame(() => {
           const selected = list.querySelector(".choice-current");
           if (selected) AppUtils.centerIn(list, selected, 1 / 3);

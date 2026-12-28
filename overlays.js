@@ -1083,8 +1083,7 @@ class OverlayManager {
   </div>
   <div class="aya-label">الانتقال إلى صفحة (1-604)</div>
   <div class="page-input-row">
-    <input type="tel" id="goPageField" class="search-input"
-           inputmode="numeric" pattern="[0-9]*" placeholder="604-1">
+    <input type="tel" id="goPageField" class="search-input" inputmode="numeric" pattern="[0-9]*" placeholder="604-1">
     <button type="button" class="confirm-btn ok" id="goPageBtn">اذهب</button>
   </div>`;
 
@@ -1108,8 +1107,9 @@ class OverlayManager {
       try { field.setSelectionRange(0, field.value.length); }
       catch { field.select?.(); }
     };
-    field.addEventListener("focus", selectAll);
-    field.addEventListener("click", () => {
+    field.addEventListener("click", (e) => {
+      e.preventDefault();
+      field.blur();
       const cur = parseInt(toLatin(field.value), 10);
       window.Picker.openPage(AppUtils.isValidPage(cur) ? cur : 1, (v) => {
         field.value = String(v);
@@ -1144,14 +1144,16 @@ class OverlayManager {
         syncPage();
       }),
     );
-    ayaField.addEventListener("click", () => {
+    ayaField.addEventListener("click", (e) => {
+      e.preventDefault();
+      ayaField.blur();
       A.pickAya(pos.s, pos.a, (v) => {
         pos.a = v;
         ayaField.value = String(pos.a);
         syncPage();
       });
     });
-    ayaField.addEventListener("focus", () => ayaField.select?.());
+
     ayaField.addEventListener("input", () => {
       const v = parseInt(toLatin(ayaField.value), 10);
       if (Number.isInteger(v) && v >= 1 && v <= maxAya()) { pos.a = v; syncPage(); }
