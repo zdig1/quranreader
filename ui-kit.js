@@ -443,6 +443,14 @@ class CustomSelect {
     }
   }
 
+  static pageOptions(onSelect) {
+    return Array.from({ length: APP_CFG.TOTAL_PAGES }, (_, i) => ({
+      value: String(i + 1),
+      label: `${APP_TEXTS.pageShort} ${i + 1}`,
+      onSelect,
+    }));
+  }
+
   static fill(id, options) {
     CustomSelect.render(`${id}List`, options);
   }

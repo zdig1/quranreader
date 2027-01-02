@@ -53,8 +53,7 @@
             for (const src of MODULES) {
                 await loadScript(src);
             }
-            window.quranApp?.init?.();
-            if (document.readyState === 'complete') {
+            if (window.quranApp && window.quranApp.init) window.quranApp.init(); if (document.readyState === 'complete') {
                 registerServiceWorker();
             } else {
                 window.addEventListener('load', registerServiceWorker, { once: true });
